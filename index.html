@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+  :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  html,body{margin:0}
+  body{font:14px system-ui,-apple-system,sans-serif}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+<title>PicShot Production — анкета</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap">
+<style>
+:root{
+  --bg:#0A0A0F; --surface:#14141d; --surface-2:#1c1c28; --line:#2b2b3a;
+  --fg:#f4f5f8; --muted:#9a9eb4; --accent:#00D1FF; --accent-ink:#04212b;
+  --radius:14px; --maxw:640px;
+  color-scheme:dark;
+  --font-body:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --font-display:'Unbounded','Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-block:40px 64px}
+a{color:var(--accent)}
+.brand{font-family:var(--font-display);font-weight:800;letter-spacing:.04em;font-size:.82rem;text-transform:uppercase}
+.brand b{color:var(--accent)}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.05;
+  text-wrap:balance;margin:.6em 0 .3em}
+.lead{color:var(--muted);font-size:1.02rem;max-width:34em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:var(--surface);border:1px solid var(--line);color:var(--fg);border-radius:999px;
+  padding:6px 13px;font-size:.82rem;font-weight:500}
+.chip span{color:var(--accent)}
+.sec-label{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;color:var(--muted);
+  font-weight:600;margin:40px 0 14px}
+.group-title{font-family:var(--font-display);font-weight:600;font-size:1.08rem;margin:36px 0 4px}
+.group-note{color:var(--muted);font-size:.88rem;margin:0 0 14px}
+.roles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:560px){.roles{grid-template-columns:1fr}}
+.role-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 16px;text-align:left;cursor:pointer;color:var(--fg);font:inherit;transition:border-color .15s,background .15s,transform .05s}
+.role-card:hover{border-color:var(--accent)}
+.role-card:active{transform:translateY(1px)}
+.role-card[aria-pressed="true"]{border-color:var(--accent);background:var(--surface-2);
+  box-shadow:0 0 0 1px var(--accent) inset}
+.role-card .rc-title{font-family:var(--font-display);font-weight:600;font-size:1.02rem}
+.role-card .rc-sub{color:var(--muted);font-size:.85rem;margin-top:5px}
+.role-card .rc-dot{width:9px;height:9px;border-radius:50%;background:var(--line);display:inline-block;margin-right:8px;vertical-align:middle}
+.role-card[aria-pressed="true"] .rc-dot{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+form{margin-top:8px}
+fieldset{border:0;margin:0;padding:0}
+.field{margin-top:18px}
+.field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:7px}
+.field .hint{display:block;color:var(--muted);font-weight:400;font-size:.82rem;margin-top:-2px;margin-bottom:7px}
+.req{color:var(--accent)}
+.offer{margin:0 0 9px;padding:12px 14px;background:var(--accent-ink);border:1px solid rgba(0,209,255,.4);
+  border-radius:10px;font-size:.9rem;color:#dff7ff}
+.offer b{color:#fff}
+input[type=text],input[type=email],input[type=number],textarea,select{
+  width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--fg);
+  font:inherit;padding:12px 13px;outline:none;transition:border-color .15s}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt span{display:block;border:1px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:9px 15px;font-size:.9rem;cursor:pointer;transition:all .12s}
+.opt input:checked+span{border-color:var(--accent);background:var(--accent-ink);color:#eafcff}
+.opt input:focus-visible+span{box-shadow:0 0 0 2px var(--accent)}
+.btn{margin-top:26px;width:100%;background:var(--accent);color:#04161c;border:0;border-radius:12px;
+  font-family:var(--font-display);font-weight:600;font-size:1rem;padding:15px;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.foot{margin-top:28px;color:var(--muted);font-size:.86rem}
+.foot b{color:var(--fg)}
+.mail{color:var(--accent);font-weight:600;word-break:break-all}
+.hidden-until{display:none}
+.hidden-until.show{display:block}
+.thanks{display:none;text-align:center;padding:50px 10px}
+.thanks.show{display:block}
+.thanks .tick{width:60px;height:60px;border-radius:50%;background:var(--accent-ink);border:2px solid var(--accent);
+  display:grid;place-items:center;margin:0 auto 18px;font-size:1.8rem;color:var(--accent)}
+.thanks h2{font-family:var(--font-display);font-weight:600;font-size:1.4rem;margin:0 0 10px}
+.thanks p{color:var(--muted);max-width:30em;margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="formview">
+    <div class="brand">[P]ICSHOT <b>PRODUCTION</b></div>
+    <h1>Приєднуйся до команди</h1>
+    <p class="lead">Ми робимо імерсивні онлайн-events для IT-команд і знімаємо для них короткі сценки з акторами. Зараз шукаємо людей у команду у Варшаві.</p>
+    <div class="meta">
+      <div class="chip"><span>●</span> Зйомки з кінця січня</div>
+      <div class="chip"><span>●</span> Проєктна оплата</div>
+      <div class="chip"><span>●</span> Варшава</div>
+    </div>
+
+    <div class="group-title">Приєднуйся до зйомок</div>
+    <p class="group-note">Ролі на зйомках. Обери — і побачиш опис і умови.</p>
+    <div class="roles">
+      <button type="button" class="role-card" data-role="Оператор-монтажер" aria-pressed="false">
+        <div class="rc-title"><span class="rc-dot"></span>Оператор-монтажер</div>
+      </button>
+      <button type="button" class="role-card" data-role="Актор" aria-pressed="false">
+        <div class="rc-title"><span class="rc-dot"></span>Актор</div>
+      </button>
+    </div>
+
+    <div class="group-title">Хочеш стати частиною команди?</div>
+    <p class="group-note">У нас є ще відкриті ролі. Обери — і побачиш опис і умови.</p>
+    <div class="roles">
+      <button type="button" class="role-card" data-role="Ведучий-модератор" aria-pressed="false">
+        <div class="rc-title"><span class="rc-dot"></span>Ведучий-модератор</div>
+      </button>
+      <button type="button" class="role-card" data-role="Проджект-менеджер" aria-pressed="false">
+        <div class="rc-title"><span class="rc-dot"></span>Проджект-менеджер</div>
+      </button>
+      <button type="button" class="role-card" data-role="Тех-спеціаліст" aria-pressed="false">
+        <div class="rc-title"><span class="rc-dot"></span>Тех-спеціаліст (OBS)</div>
+      </button>
+      <button type="button" class="role-card" data-role="Моушн-дизайнер" aria-pressed="false">
+        <div class="rc-title"><span class="rc-dot"></span>Моушн-дизайнер</div>
+      </button>
+      <button type="button" class="role-card" data-role="Сейлз" aria-pressed="false">
+        <div class="rc-title"><span class="rc-dot"></span>Сейлз (part-time)</div>
+      </button>
+    </div>
+
+    <form id="appform" class="hidden-until">
+      <input type="hidden" name="role" id="roleField" value="">
+      <p class="sr-only" aria-hidden="true"><label>Не заповнюй: <input name="bot-field"></label></p>
+
+      <div class="sec-label">2. Про тебе</div>
+      <div class="field">
+        <label>Ім'я <span class="req">*</span></label>
+        <input type="text" name="name" id="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label>Email <span class="req">*</span></label>
+        <input type="email" name="email" id="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label>Telegram або телефон <span class="req">*</span></label>
+        <input type="text" name="contact" id="contact" placeholder="@username або +48…" required>
+      </div>
+      <div class="field">
+        <label>Місто</label>
+        <input type="text" name="city" id="city" value="Варшава">
+      </div>
+
+      <fieldset class="role-group" data-for="Оператор-монтажер">
+        <div class="sec-label">3. Про роботу оператором-монтажером</div>
+        <p class="offer" style="margin-top:0">Що це за роль: знімаєш короткі сценки з акторами і монтуєш із них кліпи для онлайн-events. Більше про зйомку, обробку, склейку й нарізку.</p>
+        <div class="field">
+          <label>Що ти робиш?</label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="op_scope" value="Зйомка + монтаж"><span>Знімаю і монтую</span></label>
+            <label class="opt"><input type="radio" name="op_scope" value="Тільки монтаж"><span>Тільки монтаж</span></label>
+            <label class="opt"><input type="radio" name="op_scope" value="Тільки зйомка"><span>Тільки зйомка</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Досвід</label>
+          <span class="hint">Скільки років, що знімав/монтував.</span>
+          <textarea name="op_experience"></textarea>
+        </div>
+        <div class="field">
+          <label>Своє обладнання</label>
+          <span class="hint">Камера, світло, звук — що є.</span>
+          <textarea name="op_gear"></textarea>
+        </div>
+        <div class="field">
+          <label>Посилання на роботи / шоуріл</label>
+          <span class="hint">Приклади зйомки й монтажу — Vimeo, YouTube, Drive, соцмережі.</span>
+          <textarea name="op_links"></textarea>
+        </div>
+        <div class="field">
+          <label>Оплата</label>
+          <p class="offer">Знімаємо <b>повний день (~8–10 год)</b> — сценки українською та англійською, з монтажем. Пропонуємо <b>~2150 zł (≈€500)</b> за весь знімальний день разом зі зведенням/монтажем.</p>
+          <span class="hint">Підходить така ставка? Якщо ні — напиши свою (у zł) і коротко аргументуй.</span>
+          <textarea name="op_pay" placeholder="Напр.: так, підходить / хочу X zł, бо…"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset class="role-group" data-for="Актор">
+        <div class="sec-label">3. Про роботу актором</div>
+        <p class="offer" style="margin-top:0">Що це за роль: граєш у коротких сценках на камеру для наших events (інвестор, загадковий кандидат і подібні персонажі). Бути профі не треба — головне жива англійська і впевненість на камеру.</p>
+        <div class="field">
+          <label>Вік</label>
+          <input type="number" name="ac_age" min="16" max="99" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label>Стать</label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="ac_gender" value="Ч"><span>Чоловіча</span></label>
+            <label class="opt"><input type="radio" name="ac_gender" value="Ж"><span>Жіноча</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Англійська</label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="ac_english" value="Базова"><span>Базова</span></label>
+            <label class="opt"><input type="radio" name="ac_english" value="Розмовна"><span>Розмовна</span></label>
+            <label class="opt"><input type="radio" name="ac_english" value="Вільна"><span>Вільна</span></label>
+            <label class="opt"><input type="radio" name="ac_english" value="Носій"><span>Носій</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Досвід зйомок на камеру</label>
+          <span class="hint">Не обов'язковий. Якщо був — опиши коротко.</span>
+          <textarea name="ac_experience" placeholder="Можна залишити порожнім"></textarea>
+        </div>
+        <div class="field">
+          <label>Відео-візитівка / фото / соцмережі</label>
+          <span class="hint">Будь-що, де видно тебе — коротке відео, Instagram, фото.</span>
+          <textarea name="ac_links"></textarea>
+        </div>
+        <div class="field">
+          <label>Оплата</label>
+          <p class="offer">Знімальний блок <b>~4–5 годин</b> (за один день знімаємо двох акторів). Пропонуємо <b>~650 zł (≈€150)</b> за цей блок.</p>
+          <span class="hint">Підходить така ставка? Якщо ні — напиши свою (у zł) і коротко аргументуй.</span>
+          <textarea name="ac_pay" placeholder="Напр.: так, підходить / хочу X zł, бо…"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset class="role-group" data-for="Ведучий-модератор">
+        <div class="sec-label">3. Про роботу ведучим-модератором</div>
+        <p class="offer" style="margin-top:0">Що це за роль: ведеш онлайн-event англійською, заходиш у кімнати до команд, допомагаєш і модеруєш хід гри. Це <b>не</b> про те, щоб весь час розважати — радше впевнений ведучий-модератор, який тримає темп і допомагає учасникам.</p>
+        <div class="field">
+          <label>Досвід ведення / модерації</label>
+          <span class="hint">Онлайн-events, ефіри, фасилітація, ведення англійською — що робив.</span>
+          <textarea name="host_experience"></textarea>
+        </div>
+        <div class="field">
+          <label>Англійська</label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="host_english" value="Розмовна"><span>Розмовна</span></label>
+            <label class="opt"><input type="radio" name="host_english" value="Вільна"><span>Вільна</span></label>
+            <label class="opt"><input type="radio" name="host_english" value="Носій"><span>Носій</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Посилання</label>
+          <span class="hint">Відео, де ти ведеш / соцмережі / приклади ефірів.</span>
+          <textarea name="host_links"></textarea>
+        </div>
+        <div class="field">
+          <label>Оплата</label>
+          <p class="offer">Пропонуємо <b>~860 zł (≈€200)</b> за один event.</p>
+          <span class="hint">Підходить така ставка? Якщо ні — напиши свою (у zł) і коротко аргументуй.</span>
+          <textarea name="host_pay" placeholder="Напр.: так, підходить / хочу X zł, бо…"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset class="role-group" data-for="Проджект-менеджер">
+        <div class="sec-label">3. Про роботу проджект-менеджером</div>
+        <p class="offer" style="margin-top:0">Що це за роль: організовуєш events від і до — спілкуєшся з клієнтом, узгоджуєш деталі, збираєш інформацію, ведеш таблиці й координуєш команду. <b>Full-time.</b> Всьому навчимо — головне впевнена англійська (B2+).</p>
+        <div class="field">
+          <label>Досвід</label>
+          <span class="hint">Проджект-менеджмент, координація, адміністрування, робота з клієнтами — що робив.</span>
+          <textarea name="pm_experience"></textarea>
+        </div>
+        <div class="field">
+          <label>Англійська</label>
+          <span class="hint">Для цієї ролі потрібна щонайменше B2.</span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="pm_english" value="B1"><span>B1</span></label>
+            <label class="opt"><input type="radio" name="pm_english" value="B2"><span>B2</span></label>
+            <label class="opt"><input type="radio" name="pm_english" value="C1"><span>C1</span></label>
+            <label class="opt"><input type="radio" name="pm_english" value="Носій"><span>Носій</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>CV / посилання</label>
+          <span class="hint">LinkedIn, резюме, приклади проєктів.</span>
+          <textarea name="pm_links"></textarea>
+        </div>
+        <div class="field">
+          <label>Оплата</label>
+          <p class="offer">Пропонуємо <b>~3200 zł (≈$800)</b> на місяць, full-time.</p>
+          <span class="hint">Підходить така ставка? Якщо ні — напиши свою (у zł) і коротко аргументуй.</span>
+          <textarea name="pm_pay" placeholder="Напр.: так, підходить / хочу X zł, бо…"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset class="role-group" data-for="Тех-спеціаліст">
+        <div class="sec-label">3. Про роботу тех-спеціалістом</div>
+        <p class="offer" style="margin-top:0">Що це за роль: технічний бік онлайн-event — OBS (перемикання сцен, джерела), Zoom, трансляція, вставка відео. Важливо мати <b>реальний досвід із Zoom і OBS</b>.</p>
+        <div class="field">
+          <label>Досвід із OBS / Zoom</label>
+          <span class="hint">Трансляції, перемикання сцен, вебінари, онлайн-events — що налаштовував / вів технічно.</span>
+          <textarea name="tech_experience"></textarea>
+        </div>
+        <div class="field">
+          <label>Англійська</label>
+          <span class="hint">Достатньо B1 — щоб розуміти хід event.</span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="tech_english" value="B1"><span>B1</span></label>
+            <label class="opt"><input type="radio" name="tech_english" value="B2"><span>B2</span></label>
+            <label class="opt"><input type="radio" name="tech_english" value="C1"><span>C1</span></label>
+            <label class="opt"><input type="radio" name="tech_english" value="Носій"><span>Носій</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Оплата</label>
+          <p class="offer">Оплата <b>за event</b> (проєктна), як і в інших ролях. Орієнтовно <b>~260 zł (≈€60) за event</b>.</p>
+          <span class="hint">Підходить? Якщо ні — напиши свою ставку за event (у zł) і коротко чому.</span>
+          <textarea name="tech_pay" placeholder="Напр.: так, підходить / хочу X zł за event, бо…"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset class="role-group" data-for="Моушн-дизайнер">
+        <div class="sec-label">3. Про роботу моушн-дизайнером</div>
+        <p class="offer" style="margin-top:0">Що це за роль: робиш короткі промо-тизери для нашого сайту. Формат: ~15 сек запису з актором (на початку або в кінці), а решта — моушн-графіка, яка пояснює, що робить команда на event і який у цьому сенс. Тобто продаючі маркетингові відео.<br><br>Це <b>проєктна співпраця</b>. Оплата лише на <b>ФОП (або європейський аналог — рахунок від підприємця)</b>. Якщо спрацюємось — замовлень буде багато: нам потрібно чимало відео, головне відео на сайт, анімація логотипа тощо.</p>
+        <div class="field">
+          <label>Досвід</label>
+          <span class="hint">Моушн-графіка, After Effects тощо — що робив.</span>
+          <textarea name="motion_experience"></textarea>
+        </div>
+        <div class="field">
+          <label>Шоуріл / портфоліо</label>
+          <span class="hint">Головне — покажи роботи. Vimeo, YouTube, Behance, Drive.</span>
+          <textarea name="motion_links"></textarea>
+        </div>
+        <div class="field">
+          <label>Твоя оцінка вартості</label>
+          <span class="hint">Орієнтовно скільки коштуватиме один такий тизер (~20–30 сек)? Напиши ставку за відео — і чи змінюється ціна за обсяг.</span>
+          <textarea name="motion_pay" placeholder="Напр.: ~X $ / zł за тизер; за обсяг — …"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset class="role-group" data-for="Сейлз">
+        <div class="sec-label">3. Про роботу сейлзом</div>
+        <p class="offer" style="margin-top:0">Що це за роль: шукаєш клієнтів (IT-компанії), пишеш їм, виходиш на дзвінки й демо. <b>Part-time, за результатом</b> — не прив'язка до годин, а KPI (ліди, відповіді, дзвінки, закриті клієнти).</p>
+        <div class="field">
+          <label>Досвід у продажах / лідогенерації</label>
+          <span class="hint">B2B-продажі, аутріч, LinkedIn, холодні контакти — що робив.</span>
+          <textarea name="sales_experience"></textarea>
+        </div>
+        <div class="field">
+          <label>Англійська</label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="sales_english" value="B1"><span>B1</span></label>
+            <label class="opt"><input type="radio" name="sales_english" value="B2"><span>B2</span></label>
+            <label class="opt"><input type="radio" name="sales_english" value="C1"><span>C1</span></label>
+            <label class="opt"><input type="radio" name="sales_english" value="Носій"><span>Носій</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>LinkedIn / приклади</label>
+          <textarea name="sales_links"></textarea>
+        </div>
+        <div class="field">
+          <label>Оплата</label>
+          <p class="offer">Пропонуємо <b>фікс ~1590 zł (≈$400)/міс + 7% від першого замовлення</b> нового клієнта (за повторні замовлення бонусу немає).</p>
+          <span class="hint">Підходить така схема? Якщо ні — напиши свої умови (у zł) і коротко аргументуй.</span>
+          <textarea name="sales_pay" placeholder="Напр.: так, підходить / хочу X zł фікс + Y%, бо…"></textarea>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="btn">Надіслати анкету</button>
+      <p class="foot">Зйомки плануються <b>з кінця січня</b>. Ми подивимось анкети й <b>зв'яжемось, якщо підійдемо одне одному за умовами</b>. Питання — на пошту <span class="mail">picshot.production@gmail.com</span></p>
+    </form>
+  </div>
+
+  <div class="thanks" id="thanks">
+    <div class="tick">✓</div>
+    <h2>Дякуємо, анкета в нас!</h2>
+    <p>Якщо твої умови нам підходять, ми зв'яжемось. Зйомки плануються з кінця січня — тож трохи терпіння. Якщо що — пиши на picshot.production@gmail.com</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var SCRIPT_URL='https://script.google.com/macros/s/AKfycbwCbgLdw41hJ2eKcH1uagcf7gfbP0UdG-NPnEihbgNJ5a2UAocQNAVq9HPi3mXQyJUo-A/exec';
+  var cards=document.querySelectorAll('.role-card');
+  var form=document.getElementById('appform');
+  var roleField=document.getElementById('roleField');
+  var groups=document.querySelectorAll('.role-group');
+  var formview=document.getElementById('formview');
+  var thanks=document.getElementById('thanks');
+
+  function selectRole(role){
+    roleField.value=role;
+    cards.forEach(function(c){c.setAttribute('aria-pressed', String(c.dataset.role===role));});
+    groups.forEach(function(g){g.style.display=(g.dataset.for===role)?'block':'none';});
+    form.classList.add('show');
+    var firstSec=form.querySelector('.sec-label');
+    if(firstSec){firstSec.scrollIntoView({behavior:'smooth',block:'start'});}
+  }
+
+  cards.forEach(function(c){
+    c.addEventListener('click',function(){selectRole(c.dataset.role);});
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('textarea[name$="_pay"]'),function(ta){
+    var f=ta.closest('.field');
+    var offer=f?f.querySelector('.offer'):null;
+    if(!offer){return;}
+    offer.hidden=true;
+    var show=function(){ offer.hidden=false; };
+    ta.addEventListener('focus',show);
+    ta.addEventListener('input',show);
+  });
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!roleField.value){return;}
+    var hp=form.querySelector('[name=bot-field]');
+    if(hp&&hp.value){return;}
+    var btn=form.querySelector('.btn');
+    btn.disabled=true; btn.textContent='Надсилаємо…';
+    var data=new FormData(form);
+    var body=new URLSearchParams();
+    data.forEach(function(v,k){body.append(k,v);});
+    var done=function(){
+      formview.style.display='none';
+      thanks.classList.add('show');
+      window.scrollTo({top:0,behavior:'smooth'});
+    };
+    if(!SCRIPT_URL||SCRIPT_URL.indexOf('PASTE_')===0){done();return;}
+    fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:body}).catch(function(){}).finally(done);
+  });
+})();
+</script>
+</body>
+</html>
